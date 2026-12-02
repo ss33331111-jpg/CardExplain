@@ -56,9 +56,20 @@ tocLinks.forEach((link) => {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    target.scrollIntoView({
-      behavior: reduceMotion ? "instant" : "smooth",
-      block: "start"
-    });
+    const behavior = reduceMotion ? "instant" : "smooth";
+
+    if (targetId === "page-top") {
+      // ページTOPは、ページの一番上へ移動する
+      window.scrollTo({
+        top: 0,
+        behavior: behavior
+      });
+    } else {
+      // その他の項目は、対応する本文へ移動する
+      target.scrollIntoView({
+        behavior: behavior,
+        block: "start"
+      });
+    }
   });
 });
