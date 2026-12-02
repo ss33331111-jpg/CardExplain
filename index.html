@@ -91,8 +91,12 @@
 
     <!-- ===== 準備と点数（#setup） ===== -->
     <section id="setup" class="content-section">
-      <h2>準備と点数</h2>
-      <p>最初の持ち点は、1500点です。</p>
+      <h2>ゲームの準備</h2>
+
+      <section id="setup-points">
+        <h3>持ち点</h3>
+        <p>最初の持ち点は、5000点です。</p>
+      </section>
 
       <section id="setup-deal">
         <h3>カードの配り方</h3>
@@ -102,115 +106,257 @@
           <li>酒を、手札に1枚、配ります。</li>
         </ul>
       </section>
+
+      <section id="setup-position">
+        <h3>役割を決める</h3>
+        <p><button popovertarget="term-button">ディーラーボタン</button>・<button popovertarget="term-sb">SB</button>・<button popovertarget="term-bb">BB</button>を決めてください。</p>
+        <!-- 画像の予定地（1枚）。画像ができたら images/ に置いて、この div ごと、下の img に置き換える。
+             <img src="images/ファイル名.png" alt="ボタン・SB・BBの位置と、1ラウンドごとに右回りに移動する様子"> -->
+        <div class="content-image-placeholder">画像を入れる予定（準備中）<br>ボタン・SB・BBの位置と、右回りの移動</div>
+        <p>ボタン・SB・BBは、1ラウンド始まるごとに、右回りに移動します。</p>
+      </section>
     </section>
 
 
-    <!-- ===== ゲームの流れ（#flow） ===== -->
+    <!-- ===== ゲーム進行（#flow） ===== -->
     <section id="flow" class="content-section">
-      <h2>ゲームの流れ</h2>
-      <ol>
-        <li>手札を配ってから<button popovertarget="term-pod">ポッド</button>を分けるまでを、1<button popovertarget="term-round">ラウンド</button>とします。</li>
-        <li><button popovertarget="term-betting-round">ベッティングラウンド</button>は3回あります。手札を配ったとき、場のカードを3枚表にしたとき、場のカードがすべて表になったときです。</li>
-        <li>原材料と調味料を合わせて、おつまみ（役）を作ります。</li>
-        <li>手札と場のカードで、役を複数作れます。その合計ランクで勝負します。</li>
-        <li>役と酒の組み合わせで、役のランクが上がります。<!-- 要確認：どの酒で、どう上がるかが決まっていません。 --></li>
-      </ol>
+      <h2>ゲーム進行</h2>
 
-      <section id="flow-auction">
-        <h3>競り</h3>
+      <section id="flow-order">
+        <h3>ゲームの流れ</h3>
+        <ol>
+          <li>ラウンド開始</li>
+          <li>手札配布</li>
+          <li>競り</li>
+          <li>第一ベッティングラウンド</li>
+          <li>第二ベッティングラウンド</li>
+          <li>第三ベッティングラウンド</li>
+          <li>第四ベッティングラウンド</li>
+          <li>勝敗判定</li>
+          <li>ポッド分配</li>
+          <li>ラウンド終了</li>
+        </ol>
         <ul>
-          <li><button popovertarget="term-auction">競り</button>で払う額は、10点単位で、プレイヤーが好きに決めます。</li>
-          <li>競りは、<button popovertarget="term-button">ボタン</button>から始めて、<button popovertarget="term-bb">BB</button>→<button popovertarget="term-sb">SB</button>の順に行います。<!-- 要確認：「ボタン→SB→BB」の間違いではないか。 --></li>
-          <li>同じカードを複数のプレイヤーが狙ったときは、払った持ち点が大きい人が、そのカードを手に入れます。</li>
-          <li>欲しいカードを手に入れられなかった人は、払った持ち点が手元に戻ります。</li>
-          <li>手に入れた人が払った持ち点は、次回の<button popovertarget="term-pod">ポッド</button>に追加されます。</li>
-          <li>競りで残ったカードは、山札に送られます。</li>
-          <!-- 要確認：競りを、ゲームのどの時点で行うかが書かれていません。 -->
+          <li>ベッティングラウンドの行動順は、<button popovertarget="term-bb">BB</button>の左隣の人から回っていき、BBが最後になります。</li>
+          <li>ラウンド終了後は、すべてのカードを各山札に戻して、シャッフルします。</li>
+          <li>最後の一人になるまで、勝負が続きます。</li>
         </ul>
       </section>
 
       <section id="flow-result">
-        <h3>勝敗</h3>
+        <h3>勝敗判定</h3>
         <ul>
+          <li>手札と場のカードで、役を複数作れます。その役のランクを合計して、勝負します。</li>
           <li>同じランクの役では、酒が無いほうが強くなります。</li>
-          <li>同じランクの役は、引き分けです。掛け金を半分ずつに分けます。</li>
-          <li>分けきれない余りの掛け金は、<button popovertarget="term-bb">BB</button>に近い人から順に渡します。（BB→SB→…の順で、BBに近い人）</li>
+          <li>同じランクの役は、引き分けです。</li>
+        </ul>
+      </section>
+
+      <section id="flow-pod">
+        <h3>ポッド分配</h3>
+        <ul>
+          <li>引き分けのときは、掛け金を等分に分けます。</li>
+          <li>分けきれない余りの掛け金は、次ラウンドの<button popovertarget="term-pod">ポッド</button>に合算します。</li>
         </ul>
       </section>
     </section>
 
 
-    <!-- ===== 掛け金（#betting） ===== -->
-    <section id="betting" class="content-section">
-      <h2>掛け金</h2>
+    <!-- ===== 競り（#auction） ===== -->
+    <section id="auction" class="content-section">
+      <h2>競り</h2>
       <ul>
-        <li>最初の<button popovertarget="term-bb">BB</button>は20点、<button popovertarget="term-sb">SB</button>は10点です。</li>
-        <li>2<button popovertarget="term-round">ラウンド</button>ごとに、SBが1.5倍になります。10点単位で切り上げます。</li>
-        <li><button popovertarget="term-raise">レイズ</button>の上限額は、ありません。下限額は、BBと同じ額です。</li>
+        <li><button popovertarget="term-auction">競り</button>で払う額は、10点単位で、プレイヤーが好きに決めます。上限額は、（持ち点−BB額）です。</li>
+        <li>競りには、各プレイヤーが、好きに参加できます。</li>
+        <li>競りは、<button popovertarget="term-button">ボタン</button>から始めて、ボタン→<button popovertarget="term-sb">SB</button>→<button popovertarget="term-bb">BB</button>の順に行います。</li>
+        <li>競りで獲得できるカードは、各プレイヤー1枚だけです。</li>
+        <li>競りで残ったカードは、山札の下に送られます。</li>
       </ul>
+
+      <section id="auction-flow">
+        <h3>競りの進め方</h3>
+        <ol>
+          <li>全員が一巡したあと、指定したカードを欲しい人が1人だけなら、その人は提示した額を払って、カードを手に入れます。</li>
+          <li>同じカードを狙う人が残っているときは、その人たちが同時に、競りの額を出します。額が大きい人が勝ちです。</li>
+          <li>同じ額のときは、もう一度額を出して、大きい額の人を勝ちとします。これを繰り返します。出す額は、前回より大きくしなければいけません。</li>
+          <li>競りの参加者は、途中で競りから降りられます。</li>
+        </ol>
+      </section>
+
+      <section id="auction-after">
+        <h3>競りのあと</h3>
+        <ul>
+          <li>欲しいカードを手に入れられなかった人は、払った持ち点が手元に戻ります。</li>
+          <li>競りで負けた人は、第二希望として、ほかのカードを狙えます。</li>
+          <li>手に入れた人が払った持ち点は、競りポットに合算します。</li>
+          <!-- 要確認：Wordでは「次ラウンドの競りポットに合算」と書かれている一方、次の行では「そのラウンドの勝者に上乗せ」とも書かれていて、食い違っています。 -->
+          <li>競りポットは、そのラウンドの勝者に、ほかのポッドとは別に上乗せします。勝者が複数のときは、均等に分けて、余りは競りポットに残します。</li>
+        </ul>
+      </section>
     </section>
 
 
-    <!-- ===== 役一覧（#hands）（仮） =====
-         xlsxの最新版「集計」「Sheet3」から作成。Sheet2と、「集計」の2行目（名前が「単品」の行）は使わない。
+    <!-- ===== ベッティングラウンド（#betting） ===== -->
+    <section id="betting" class="content-section">
+      <h2>ベッティングラウンド</h2>
+      <p><button popovertarget="term-betting-round">ベッティングラウンド</button>は、第一〜第四の4回あります。</p>
+      <!-- 要確認：4回それぞれが、ゲームのどのタイミングか（Wordに書かれていない）。 -->
+
+      <section id="betting-common">
+        <h3>各ベッティングラウンド共通</h3>
+        <ul>
+          <li>1人を除いて全員が<button popovertarget="term-fold">フォールド</button>した場合は、残った1人が、ポッドを獲得します。</li>
+        </ul>
+      </section>
+
+      <section id="betting-1">
+        <h3>第一ベッティングラウンド</h3>
+        <ul>
+          <li>プレイヤーが行えるのは、<button popovertarget="term-call">コール</button>・<button popovertarget="term-raise">レイズ</button>・フォールドです。</li>
+          <li>ただし、<button popovertarget="term-bb">BB</button>の人は、すでに強制ベットをしているため、ほかのプレイヤーがレイズしない限り、フォールドできません。</li>
+        </ul>
+      </section>
+
+      <section id="betting-2">
+        <h3>第二・第三・第四ベッティングラウンド</h3>
+        <ul>
+          <li>プレイヤーが行えるのは、<button popovertarget="term-check">チェック</button>・<button popovertarget="term-bet">ベット</button>です。</li>
+          <li>だれかがベットした場合は、コール・レイズ・フォールドが行えます。</li>
+          <li>参加している全プレイヤーがチェックまたはコールすれば、次のベッティングラウンド、または勝敗判定に進みます。</li>
+        </ul>
+      </section>
+
+      <section id="betting-money">
+        <h3>掛け金</h3>
+        <ul>
+          <li>最初の<button popovertarget="term-bb">BB</button>は40点、<button popovertarget="term-sb">SB</button>は20点です。BBは、いつもSBの2倍です。</li>
+          <li>2<button popovertarget="term-round">ラウンド</button>終わるごとに、SBが1.5倍になります。10点単位で切り上げます。</li>
+          <li>ベットの最低額は、BBと同じ額です。</li>
+          <li>レイズの上限額は、ありません。下限額は、直前に相手がベット・レイズした額の2倍です。</li>
+        </ul>
+      </section>
+    </section>
+
+
+    <!-- ===== オールイン（#allin） =====
+         ここは、別の担当の人が書く場所。メインポット・サイドポットの説明を入れる予定。
+         担当の人は、下の「ここから」と「ここまで」の間に書く。 -->
+    <section id="allin" class="content-section">
+      <h2>オールイン</h2>
+
+      <!-- ここから：オールインの説明 -->
+
+
+      <!-- ここまで：オールインの説明 -->
+
+      <section id="allin-main">
+        <h3>メインポット</h3>
+        <!-- ここから：メインポットの説明 -->
+
+
+        <!-- ここまで：メインポットの説明 -->
+      </section>
+
+      <section id="allin-side">
+        <h3>サイドポット</h3>
+        <!-- ここから：サイドポットの説明（サードポット、フォースポットなども） -->
+
+
+        <!-- ここまで：サイドポットの説明 -->
+      </section>
+    </section>
+
+
+    <!-- ===== 役について（#hands） =====
+         役一覧は、xlsxの最新版「集計」「Sheet3」から作成。Sheet2と、「集計」の2行目（名前が「単品」の行）は使わない。
          ランクの名前は、必要なカードの数から推定した仮のもの。 -->
     <section id="hands" class="content-section">
-      <h2>役一覧</h2>
-      <p>おつまみ（役）は、必要な具材の種類の数で、ランクが決まります。</p>
-      <!-- 要確認：ランクの名前と、ランクの強さの順番（単品＜ワンペア＜…）は、表から推定した仮のものです。 -->
+      <h2>役について</h2>
+      <ul>
+        <li>手札と場にある原材料カードと調味料カードを合わせて、おつまみ（役）を作ります。</li>
+        <li>手札と場にあるカードで、役を複数作れます。役のランクを合計して、勝負します。</li>
+        <li>1つのカードは、1つの役にしか使えません。</li>
+        <li>役が完成したあと、役と酒の組み合わせで、役のランクが上がります。</li>
+        <!-- 要確認：どの酒で、どう上がるかが決まっていません。 -->
+        <li>酒ありでランクが上がった役と、酒無しの役が同じランクのときは、酒無しの役のほうが強くなります。</li>
+      </ul>
 
-      <section id="hands-1">
-        <h3>単品（具材1種類）</h3>
-        <ul class="content-yaku">
-          <!-- カード1枚で、単品として扱う10種類（Excel「集計」の「単品」の行） -->
-          <li><span class="content-yaku-name">枝豆</span></li>
-          <li><span class="content-yaku-name">カルパス</span></li>
-          <li><span class="content-yaku-name">イカ</span></li>
-          <li><span class="content-yaku-name">ハム</span></li>
-          <li><span class="content-yaku-name">ナッツ</span></li>
-          <li><span class="content-yaku-name">韓国のり</span></li>
-          <li><span class="content-yaku-name">チーズ</span></li>
-          <li><span class="content-yaku-name">サラミ</span></li>
-          <li><span class="content-yaku-name">梅干し</span></li>
-          <li><span class="content-yaku-name">ダークチョコレート</span></li>
-        </ul>
-      </section>
+      <section id="hands-list">
+        <h3>役一覧</h3>
+        <p>おつまみ（役）は、必要な具材の種類の数で、ランクが決まります。ランクの名前を押すと、役が切り替わります。</p>
+        <!-- 要確認：ランクの名前と、ランクの強さの順番（単品＜ワンペア＜…）は、表から推定した仮のものです。 -->
 
-      <section id="hands-2">
-        <h3>ワンペア（具材2種類）</h3>
-        <ul class="content-yaku">
-          <li><span class="content-yaku-name">枝豆</span>枝豆＋調味料</li>
-          <li><span class="content-yaku-name">イカの塩辛</span>イカ＋調味料</li>
-          <li><span class="content-yaku-name">塩キャベツ</span>葉菜＋調味料</li>
-          <li><span class="content-yaku-name">じゃがバター</span>根菜＋調味料</li>
-          <li><span class="content-yaku-name">海苔チーズ</span>韓国のり＋チーズ</li>
-        </ul>
-      </section>
+        <!-- タブ：JSを使わず、ラジオボタンとCSSで切り替える。
+             input（ラジオ）と label は、name / id / for を揃える。切り替えの見た目は content.css。 -->
+        <div class="content-tabs">
+          <input type="radio" name="hands-tab" id="hands-tab-1" class="content-tab-input" checked>
+          <input type="radio" name="hands-tab" id="hands-tab-2" class="content-tab-input">
+          <input type="radio" name="hands-tab" id="hands-tab-3" class="content-tab-input">
+          <input type="radio" name="hands-tab" id="hands-tab-4" class="content-tab-input">
+          <input type="radio" name="hands-tab" id="hands-tab-5" class="content-tab-input">
 
-      <section id="hands-3">
-        <h3>スリーカード（具材3種類）</h3>
-        <ul class="content-yaku">
-          <li><span class="content-yaku-name">フライドポテト</span>オイル＋根菜＋調味料</li>
-          <li><span class="content-yaku-name">だし巻きたまご</span>オイル＋卵＋調味料</li>
-          <li><span class="content-yaku-name">イカの唐揚げ</span>イカ＋オイル＋調味料</li>
-          <li><span class="content-yaku-name">キノコのソテー</span>キノコ＋オイル＋調味料</li>
-        </ul>
-      </section>
+          <div class="content-tab-labels">
+            <label for="hands-tab-1">単品</label>
+            <label for="hands-tab-2">ワンペア</label>
+            <label for="hands-tab-3">スリーカード</label>
+            <label for="hands-tab-4">フォーカード</label>
+            <label for="hands-tab-5">ファイブカード</label>
+          </div>
 
-      <section id="hands-4">
-        <h3>フォーカード（具材4種類）</h3>
-        <ul class="content-yaku">
-          <li><span class="content-yaku-name">焼き鳥</span>肉＋葉菜＋オイル＋調味料</li>
-          <li><span class="content-yaku-name">ザンギ</span>肉＋オイル＋粉＋調味料</li>
-        </ul>
-      </section>
+          <div class="content-tab-panel content-tab-panel-1">
+            <h4>単品（具材1種類）</h4>
+            <ul class="content-yaku">
+              <!-- カード1枚で、単品として扱う10種類（Excel「集計」の「単品」の行） -->
+              <li><span class="content-yaku-name">枝豆</span></li>
+              <li><span class="content-yaku-name">カルパス</span></li>
+              <li><span class="content-yaku-name">イカ</span></li>
+              <li><span class="content-yaku-name">ハム</span></li>
+              <li><span class="content-yaku-name">ナッツ</span></li>
+              <li><span class="content-yaku-name">韓国のり</span></li>
+              <li><span class="content-yaku-name">チーズ</span></li>
+              <li><span class="content-yaku-name">サラミ</span></li>
+              <li><span class="content-yaku-name">梅干し</span></li>
+              <li><span class="content-yaku-name">ダークチョコレート</span></li>
+            </ul>
+          </div>
 
-      <section id="hands-5">
-        <h3>ファイブカード（具材5種類）</h3>
-        <ul class="content-yaku">
-          <li><span class="content-yaku-name">カプレーゼ</span>葉菜＋オイル＋チーズ＋果菜＋調味料</li>
-          <li><span class="content-yaku-name">たこ焼き</span>葉菜＋オイル＋粉＋タコ＋調味料</li>
-        </ul>
+          <div class="content-tab-panel content-tab-panel-2">
+            <h4>ワンペア（具材2種類）</h4>
+            <ul class="content-yaku">
+              <li><span class="content-yaku-name">枝豆</span>枝豆＋調味料</li>
+              <li><span class="content-yaku-name">イカの塩辛</span>イカ＋調味料</li>
+              <li><span class="content-yaku-name">塩キャベツ</span>葉菜＋調味料</li>
+              <li><span class="content-yaku-name">じゃがバター</span>根菜＋調味料</li>
+              <li><span class="content-yaku-name">海苔チーズ</span>韓国のり＋チーズ</li>
+            </ul>
+          </div>
+
+          <div class="content-tab-panel content-tab-panel-3">
+            <h4>スリーカード（具材3種類）</h4>
+            <ul class="content-yaku">
+              <li><span class="content-yaku-name">フライドポテト</span>オイル＋根菜＋調味料</li>
+              <li><span class="content-yaku-name">だし巻きたまご</span>オイル＋卵＋調味料</li>
+              <li><span class="content-yaku-name">イカの唐揚げ</span>イカ＋オイル＋調味料</li>
+              <li><span class="content-yaku-name">キノコのソテー</span>キノコ＋オイル＋調味料</li>
+            </ul>
+          </div>
+
+          <div class="content-tab-panel content-tab-panel-4">
+            <h4>フォーカード（具材4種類）</h4>
+            <ul class="content-yaku">
+              <li><span class="content-yaku-name">焼き鳥</span>肉＋葉菜＋オイル＋調味料</li>
+              <li><span class="content-yaku-name">ザンギ</span>肉＋オイル＋粉＋調味料</li>
+            </ul>
+          </div>
+
+          <div class="content-tab-panel content-tab-panel-5">
+            <h4>ファイブカード（具材5種類）</h4>
+            <ul class="content-yaku">
+              <li><span class="content-yaku-name">カプレーゼ</span>葉菜＋オイル＋チーズ＋果菜＋調味料</li>
+              <li><span class="content-yaku-name">たこ焼き</span>葉菜＋オイル＋粉＋タコ＋調味料</li>
+            </ul>
+          </div>
+        </div>
       </section>
     </section>
 
@@ -245,7 +391,7 @@
         <dt>ポッド</dt>
         <dd>賭け金が置かれる場所。</dd>
         <dt>競り</dt>
-        <dd>手札を配ったあと、場に表になっているカードの中から欲しいものに持ち点を払って、手札に加えること。</dd>
+        <dd>手札を配ったあと、場に表になっているカードの中から欲しいカード1枚に持ち点を払って、手札に加えること。</dd>
       </dl>
     </section>
 
@@ -264,7 +410,7 @@
     <div id="term-fold" class="content-popover" popover><strong>フォールド</strong><br>手札を捨てて、今のラウンドの勝負から降りること。</div>
     <div id="term-allin" class="content-popover" popover><strong>オールイン</strong><br>持ち点をすべて賭けること。</div>
     <div id="term-pod" class="content-popover" popover><strong>ポッド</strong><br>賭け金が置かれる場所。</div>
-    <div id="term-auction" class="content-popover" popover><strong>競り</strong><br>手札を配ったあと、場に表になっているカードの中から欲しいものに持ち点を払って、手札に加えること。</div>
+    <div id="term-auction" class="content-popover" popover><strong>競り</strong><br>手札を配ったあと、場に表になっているカードの中から欲しいカード1枚に持ち点を払って、手札に加えること。</div>
 
   </main>
 
