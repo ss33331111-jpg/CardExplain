@@ -1,13 +1,30 @@
 /* base.css：全体で共通の見た目（文字の大きさ、色の値など）
    作った後は、基本的に触らない。変えるときは二人で相談する。 */
 
-/* ここに共通の値を書く（例）。値は仮。 */
+/* デザイン：居酒屋（夜の背景・クリーム色の紙・濃い茶）。2026-12-09 に置き換え */
 :root {
-  --color-text: #222;
-  --space: 16px;
+  --color-text: #3b2012;            /* 値を変更 */
+  --space: 16px;                    /* 変更なし */
+  --color-brown: #3b2012;           /* 差し色（濃い茶） */
+  --color-cream: #f4eee0;           /* 本文の紙 */
+  --color-cream-dark: #e6dac0;      /* 番号札・未選択タブ */
+  --color-wood: #8a5a32;
+  --color-wood-dark: #5a361d;
+  --color-line: #b9a58c;            /* 点線の区切り */
+  --color-night: #17100a;           /* 背景 */
+  --font-body: "Shippori Mincho", serif;
 }
 
 body {
-  font-family: sans-serif;
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 15px;
   color: var(--color-text);
+  background-color: var(--color-night);
+  /* 行燈の明かり：左右交互。1240pxごとに繰り返す */
+  background-image:
+    radial-gradient(circle 310px at 0 310px, rgba(255,208,125,.55) 0, rgba(190,140,70,.25) 45%, rgba(23,16,10,0) 100%),
+    radial-gradient(circle 310px at 100% 930px, rgba(255,208,125,.55) 0, rgba(190,140,70,.25) 45%, rgba(23,16,10,0) 100%);
+  background-size: 100% 1240px;
 }

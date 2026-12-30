@@ -96,3 +96,70 @@
   outline: 2px solid #555;
   outline-offset: 2px;
 }
+
+/* ---- 短冊の目次（新規） ---- */
+.toc-tanzaku-all {
+  display: flex;
+  flex-direction: row;           /* 左から右に読む */
+  justify-content: space-between;
+  gap: 3px;
+  /* 画面の幅いっぱい。短冊は中央の362pxに並べる */
+  width: 100%;
+  box-sizing: border-box;
+  height: 160px;
+  align-items: flex-start;
+  margin: var(--space) 0 0;
+  padding: 8px max(12px, calc((100% - 362px) / 2)) 0;   /* 上の8pxは、横木から短冊を紐で下げる分 */
+  border-top: 8px solid var(--color-wood);
+  position: relative;            /* 後ろの黒い帯（::before）の位置の基準 */
+  z-index: 900;                  /* 黒い帯を、短冊の後ろに入れる */
+  pointer-events: none;          /* すき間は、下の本文を押せるようにする */
+}
+/* 短冊の後ろの黒い帯（今は opacity: 0 で見えない）。目次担当が「上に付く動き」を作るときに、本文が透けないように使う */
+.toc-tanzaku-all::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 160px;
+  background: var(--color-night);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6);   /* 帯の下を、くっきり切らずにぼかす */
+  opacity: 0;
+  z-index: -1;
+}
+.toc-tanzaku-one {
+  writing-mode: vertical-rl;
+  flex: 0 1 46px;
+  height: 144px;
+  position: relative;
+  box-sizing: border-box;
+  padding-top: 18px;             /* 上の穴の分 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 木の短冊：平らな木の色。上に穴を開けて、紐で横木から下げる */
+  background-color: #d9b27c;
+  background-image: radial-gradient(circle 3.5px at 50% 10px, #2a160b 0 3.5px, rgba(42,22,11,0) 4.5px);
+  color: #000;
+  font-size: 24px;
+  text-decoration: none;
+  pointer-events: auto;
+  font-family: "Fude Goshirae", var(--font-body);   /* 毛筆（@font-face は content.css） */
+  font-weight: 400;
+}
+
+/* 短冊を下げる紐（横木から、穴まで） */
+.toc-tanzaku-one::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  margin-left: -1px;
+  background: #b08a56;
+  pointer-events: none;
+}
+.toc-tanzaku-one:focus-visible { outline: 3px solid #ffd07d; outline-offset: 2px; }
+
+/* 左上のボタンは隠す（短冊の目次を使うため）。元に戻すときは、次の1行を消す */
+.toc-button { display: none; }
