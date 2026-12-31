@@ -1,183 +1,393 @@
 /* content.css：本文の見た目（本文の担当だけが触る）
    クラス名は content- で始める。 */
 
-/* スマホ基準：本文の左右に余白を付ける */
-main {
-  /* 本文で使う色（仮） */
-  --content-term: #0b57d0;
-  --content-border: #ccc;
+/* ---- 筆ごしらえ（isMe制作・SIL OFL 1.1）。タイトル・見出し（h1〜h4）・役の名前・目次に使う。使う文字だけに軽くした版。
+   縦書きの「ー」用に、横棒を回した字形（vert）を足してある。ライセンス文は fonts/OFL-fude-goshirae.txt。
+   文字を足したら、フォントを作り直す必要がある（ひらがな・カタカナは全部入っている） ---- */
+@font-face {
+  font-family: "Fude Goshirae";
+  src: url("fonts/fude-goshirae-subset.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;            /* 読み込み中は、先に代わりのフォントで表示する */
+}
 
-  padding: var(--space);
-  line-height: 1.7;
-  /* PCでは、本文の幅に上限を付けて、画面の真ん中に置く（スマホは変わらない） */
+/* ---- 背景の模様（デザイン案どおり：右の端から梅の枝、左右の端からすやり霞）。本文の紙の下に敷く ----
+   絵は390×360pxで、縦に繰り返す。左用（霞）と右用（梅の枝＋霞）の2枚を、それぞれの画面の端に付ける。
+   幅390pxのスマホでは2枚が重なって、デザイン案の見た目になる。幅が広い画面では、左右の端に分かれる。
+   濃さは images/ume-gasumi-left.svg と ume-gasumi-right.svg の中（opacity）で決めている。base.css は触らない。 */
+body { position: relative; }
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 390px;
+  max-width: 100%;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: repeat-y;
+  background-size: 390px 360px;
+}
+body::before { left: 0; background-image: url("images/ume-gasumi-left.svg"); background-position: left top; }
+body::after { right: 0; background-image: url("images/ume-gasumi-right.svg"); background-position: right top; }
+
+/* ---- タイトル（瓦屋根＋格子戸＋宙づりの行燈） ---- */
+.content-hero {
+  position: relative;
+  height: 580px;
+  margin: 0;                     /* 画面の幅いっぱい（行燈の絵だけ、中央の390px） */
+  padding: 0;
+  overflow: hidden;
+  background:
+    /* 下の横木（画面の幅いっぱい） */
+    linear-gradient(#7a5030, #7a5030) 0 565px / 100% 2px no-repeat,
+    linear-gradient(#3b2012, #3b2012) 0 566px / 100% 14px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 16px, #6b4426 16px 17px, #2c180c 17px 23px, transparent 23px 39px),
+    repeating-linear-gradient(180deg, transparent 0 188px, #6b4426 188px 189px, #2c180c 189px 196px),
+    radial-gradient(circle 340px at 50% 370px, rgba(255,208,125,.75) 0, rgba(190,140,70,.34) 45%, rgba(23,16,10,0) 100%),
+    #2e1e0f;
+}
+/* 瓦屋根：30pxの1周期ぶんの絵を、横に繰り返して、画面の幅いっぱいにする。行燈の絵より手前に置く */
+.content-hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 128px;
+  background: url("images/roof-tile.svg") repeat-x 50% 0;
+  pointer-events: none;
+}
+.content-hero img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 390px;
+  height: 580px;
+  max-width: none;
+  transform: translateX(-50%);
+}
+.content-hero h1 {
+  position: absolute;
+  top: 242px;
+  left: 50%;
+  width: 200px;
+  height: 252px;
+  margin: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  font: 400 56px/1.2 var(--font-body);
+  color: #1d0d05;
+  font-family: "Fude Goshirae", var(--font-body);   /* 毛筆（読み込めないときは今までのフォント） */
+}
+.content-hero h1 span { writing-mode: vertical-rl; }
+.content-hero h1 span:last-child { margin-top: 24px; }
+
+/* ---- 本文の紙 ---- */
+main {
   max-width: 40rem;
   margin: 0 auto;
+  padding: var(--space) 12px;
+  line-height: 1.7;
 }
-
-.content-intro {
-  margin: 0 0 calc(var(--space) * 2);
-}
-
-.content-section {
-  margin-bottom: calc(var(--space) * 2);
-}
-
-/* 目次のリンクで飛んだとき、見出しが画面の上端に貼り付かないようにする */
-.content-section,
-.content-section section {
-  scroll-margin-top: calc(var(--space) * 4);
-}
-
-.content-section h2 {
-  margin: 0 0 var(--space);
-  font-size: 1.4rem;
-}
-
-.content-section h3 {
-  margin: calc(var(--space) * 1.5) 0 var(--space);
-  font-size: 1.15rem;
-}
-
-/* 画像・GIFが画面の幅からはみ出さないようにする */
-.content-section img {
-  max-width: 100%;
-  height: auto;
-}
-
-/* ヘッダー（ページ全体の名前）は、横幅の真ん中に置く */
-header {
+.content-intro,
+main > .content-section {
+  margin: 0 0 42px;
   padding: var(--space);
+  background: var(--color-cream);
+  box-shadow: 0 0 26px rgba(255,208,125,.3);
+}
+
+/* ---- 見出し ---- */
+.content-section h2 {
+  margin: 0 0 14px;
+  padding: 4px 0;
+  border-block: 3px double var(--color-brown);
+  text-align: center;
+  font-family: "Fude Goshirae", var(--font-body);   /* 筆ごしらえは最初から太いので、400にする */
+  font-size: 26px;
+  font-weight: 400;
+}
+.content-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0 6px;
+  text-align: center;
+  font-family: "Fude Goshirae", var(--font-body);
+  font-size: 20px;
+  font-weight: 400;
+}
+.content-section h3::before,
+.content-section h3::after {
+  content: "";
+  flex: 1;
+  min-width: 16px;
+  border-top: 2px solid var(--color-brown);
+}
+
+/* ---- 箇条書き（お品書き風の点線） ---- */
+.content-section ul:not(.content-yaku) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.content-section ul:not(.content-yaku) > li {
+  padding: 5px 0 5px 1em;   /* 左に「・」1文字ぶんのすき間 */
+  text-indent: -1em;         /* 1行目だけ左に戻して「・」を置く。2行目以降は文字の頭にそろう */
+  border-bottom: 2px dotted var(--color-line);
+}
+.content-section ul:not(.content-yaku) > li::before {
+  content: "・";
+}
+
+/* ---- 「ゲームの流れ」だけ、札と矢印にする ---- */
+#flow-order ol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;                  /* 札と札の間。ここに、下向きの矢印（↓）が入る */
+  width: fit-content;         /* 一番長い文字（第一ベッティングラウンド）が、ちょうど入る幅にする */
+  max-width: 100%;
+  margin: 0 auto 12px;        /* 札全体を真ん中に置く。下は、箇条書きとの間をあける */
+  padding: 0;
+  list-style: none;
+}
+#flow-order ol li {
+  position: relative;
+  display: flex;
+  align-items: center;        /* 文字を上下の真ん中にそろえる */
+  justify-content: center;    /* 文字を左右の真ん中にそろえる */
+  min-height: 34px;
+  padding: 0 16px;            /* 文字の左右の余白は、同じ16px */
+  background: var(--color-cream-dark);
   text-align: center;
 }
-
-header h1 {
-  margin: 0;
+/* 札の下の矢印。最後の札には付けない */
+#flow-order ol li:not(:last-child)::after {
+  content: "↓";
+  position: absolute;
+  top: 100%;                  /* 札の真下に置く */
+  left: 0;
+  right: 0;
+  height: 12px;               /* 上の gap と同じ高さ */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-brown);
+  font-size: 12px;           /* 矢印は小さく */
+  line-height: 1;
+  font-weight: 800;
 }
 
-/* 用語（青い文字）：popovertarget を持つボタンを、文章の中のリンクのように見せる */
+/* ---- 値段表の行（持ち点・BB・SB） ---- */
+.content-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;   /* 全体を真ん中に寄せる */
+  gap: 8px;
+  margin: 0;
+  padding: 4px 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+/* 名前と金額の間の点線。幅いっぱいに伸ばさず、短くする（長さは 48px を変える） */
+.content-price::after { content: ""; order: 1; flex: 0 1 48px; border-bottom: 3px dotted var(--color-brown); }
+.content-price strong { order: 2; font-size: 24px; }
+
+.content-seat { display: block; width: 300px; max-width: 100%; height: auto; margin: 8px auto; }
+
+/* ---- 用語とコースター型の説明 ---- */
 button[popovertarget] {
   appearance: none;
   border: 0;
   padding: 0;
   background: none;
   font: inherit;
-  color: var(--content-term);
+  font-weight: 800;
+  color: #0b57d0;                /* 用語は青い文字 */
   text-decoration: underline;
   cursor: pointer;
 }
-
-/* 用語を押すと出る説明（ポップアップ）：画面の下に固定する */
 .content-popover {
-  /* 上は自動、左右は0、下は余白ぶん空ける。左右の margin: auto で、横の真ん中に置く */
   inset: auto 0 var(--space) 0;
   margin: 0 auto;
-  width: min(90vw, 24rem);
-  padding: var(--space);
-  /* 用語の青と同じ色の太い枠と、うすい青の背景で、説明が出たと分かりやすくする */
-  border: 3px solid var(--content-term);
-  border-radius: 8px;
+  box-sizing: border-box;
+  width: 280px;
+  height: 280px;
+  padding: 28px;
+  border: 10px double var(--color-wood-dark);
+  border-radius: 50%;
+  background: var(--color-cream);
   color: var(--color-text);
-  background: #eef4ff;
-  line-height: 1.6;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-}
-
-/* 画像の予定地：画像ができるまで、点線の枠で「ここに入る」と見せる */
-.content-image-placeholder {
-  margin: var(--space) 0;
-  padding: calc(var(--space) * 3) var(--space);
-  border: 2px dashed var(--content-border);
-  border-radius: 8px;
-  color: #666;
-  background: #f5f5f5;
+  box-shadow: 0 14px 30px rgba(0,0,0,.5);
   text-align: center;
+  font-size: 15px;               /* 説明が短い用語は、大きめ（長い用語は下で小さくする） */
+  line-height: 1.6;
 }
-
-/* 役一覧：役の名前と具材を1行ずつ並べる */
-.content-yaku {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.content-yaku li {
-  padding: calc(var(--space) / 2) 0;
-  border-bottom: 1px solid var(--content-border);
-}
-
-.content-yaku-name {
-  display: block;
-  font-weight: bold;
-}
-
-/* 役一覧のタブ：JSなし。選ばれているラジオボタンに合わせて、表示する中身を切り替える */
-.content-tab-input {
-  /* ラジオボタン自体は見せない（キーボードでは選べる） */
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* タブの名前の並び：スマホで5つ入らないときは、折り返す */
-.content-tab-labels {
+/* display は開いているときだけ指定する（常に指定すると、閉じても表示される） */
+.content-popover:popover-open {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-bottom: var(--space);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
+.content-popover strong { font-size: 26px; line-height: 1.4; }
+/* 説明が長い用語は、丸の中に収まるように、文字を小さくする（用語のidで指定） */
+#term-auction { font-size: 13px; }
+#term-button { font-size: 12px; }
+#term-button strong { font-size: 22px; }
+.content-popover br { display: none; }
+.content-popover button { min-height: 44px; padding: 0 16px; font-size: 13px; color: var(--color-brown); }  /* 「閉じる」は用語ではないので茶色 */
 
+/* ---- 役一覧のタブ ---- */
+.content-tab-input { position: absolute; opacity: 0; pointer-events: none; }
+.content-tab-labels {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  /* 上の目次の短冊と同じ形：上に横木を付けて、短冊を下げる */
+  gap: 3px;
+  margin: 14px 0 10px;
+  padding-top: 8px;              /* 横木から、紐で下げる分 */
+  border-top: 8px solid var(--color-wood);
+}
 .content-tab-labels label {
-  padding: calc(var(--space) / 2) var(--space);
-  border: 1px solid var(--content-border);
-  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 「ファイブカード」など7文字が横に入らないので、短冊と同じ縦書きにする */
+  writing-mode: vertical-rl;
+  position: relative;
+  box-sizing: border-box;
+  min-height: 118px;
+  padding-top: 18px;             /* 上の穴の分 */
+  background-color: #d9b27c;     /* 木の短冊（上の目次と同じ） */
+  background-image: radial-gradient(circle 3.5px at 50% 10px, #2a160b 0 3.5px, rgba(42,22,11,0) 4.5px);
+  color: #000;
+  font-size: 13px;
+  font-weight: 800;
   cursor: pointer;
 }
-
-/* 中身は、選ばれたものだけ表示する */
-.content-tab-panel {
-  display: none;
+/* 短冊を下げる紐（横木から、穴まで） */
+.content-tab-labels label::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  margin-left: -1px;
+  background: #b08a56;
+  pointer-events: none;
 }
-
-.content-tab-panel h4 {
-  margin: 0 0 var(--space);
-  font-size: 1.05rem;
-}
-
+.content-tab-panel { display: none; }
+.content-tab-panel h4 { margin: 0; text-align: center; font-family: "Fude Goshirae", var(--font-body); font-size: 17px; font-weight: 400; }
 #hands-tab-1:checked ~ .content-tab-panel-1,
 #hands-tab-2:checked ~ .content-tab-panel-2,
 #hands-tab-3:checked ~ .content-tab-panel-3,
 #hands-tab-4:checked ~ .content-tab-panel-4,
-#hands-tab-5:checked ~ .content-tab-panel-5 {
-  display: block;
-}
-
-/* 選ばれているタブは、用語と同じ青で目立たせる */
+#hands-tab-5:checked ~ .content-tab-panel-5 { display: block; }
 #hands-tab-1:checked ~ .content-tab-labels label[for="hands-tab-1"],
 #hands-tab-2:checked ~ .content-tab-labels label[for="hands-tab-2"],
 #hands-tab-3:checked ~ .content-tab-labels label[for="hands-tab-3"],
 #hands-tab-4:checked ~ .content-tab-labels label[for="hands-tab-4"],
-#hands-tab-5:checked ~ .content-tab-labels label[for="hands-tab-5"] {
-  border-color: var(--content-term);
-  color: #fff;
-  background: var(--content-term);
-}
-
-/* キーボードで選んでいるタブが分かるように、枠を出す */
+#hands-tab-5:checked ~ .content-tab-labels label[for="hands-tab-5"] { background-color: #6b4426; color: var(--color-cream); }
 #hands-tab-1:focus-visible ~ .content-tab-labels label[for="hands-tab-1"],
 #hands-tab-2:focus-visible ~ .content-tab-labels label[for="hands-tab-2"],
 #hands-tab-3:focus-visible ~ .content-tab-labels label[for="hands-tab-3"],
 #hands-tab-4:focus-visible ~ .content-tab-labels label[for="hands-tab-4"],
-#hands-tab-5:focus-visible ~ .content-tab-labels label[for="hands-tab-5"] {
-  outline: 2px solid var(--content-term);
-  outline-offset: 2px;
+#hands-tab-5:focus-visible ~ .content-tab-labels label[for="hands-tab-5"] { outline: 3px solid var(--color-wood); outline-offset: 2px; }
+
+/* ---- 役とカード枠 ---- */
+.content-yaku { margin: 0; padding: 0; list-style: none; }
+.content-tab-panel-1 .content-yaku,
+.content-tab-panel-2 .content-yaku {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 10px;
+}
+.content-yaku li { padding: 8px 0 12px; border-bottom: 1px solid var(--color-line); }
+.content-yaku-name { display: block; font-family: "Fude Goshirae", var(--font-body); font-size: 27px; font-weight: 400; }  /* 毛筆は太字が無いので、400にして、ゆがんだ太字を避ける */
+/* 役の名前の下の、材料の組み合わせ（例：葉菜＋調味料）。画像だけでは分からないので文字でも書く */
+.content-recipe { display: block; margin: 0 0 6px; font-size: 13px; line-height: 1.5; color: var(--color-wood-dark); }
+.content-cards { display: flex; gap: 4px; }
+.content-card {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 54px;
+  height: 76px;
+  border: 2px solid var(--color-wood-dark);
+  border-radius: 5px;
+  background: #fff;
+  font-size: 10px;
+  font-weight: 800;
 }
 
-/* 用語集 */
-.content-glossary dt {
-  margin-top: var(--space);
-  font-weight: bold;
+/* ---- 用語集 ---- */
+.content-glossary-box summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  cursor: pointer;
+}
+.content-glossary dt { margin-top: 12px; font-size: 22px; font-weight: 800; }
+.content-glossary dd { margin: 0; font-size: 14px; }
+
+/* 役のカード枠に画像を入れるとき（画像ができたら、枠の中身を img に差し替える） */
+.content-card img { width: 100%; height: 100%; object-fit: cover; }
+
+/* カードは、押すと大きく見えるボタン。ボタンの共通の見た目（用語の青い下線など）を打ち消して、カードの枠を保つ */
+button.content-card[popovertarget] {
+  appearance: none;
+  padding: 0;
+  border: 2px solid var(--color-wood-dark);
+  background: #fff;
+  color: var(--color-brown);
+  text-decoration: none;
+  cursor: zoom-in;
+}
+button.content-card:focus-visible { outline: 3px solid var(--color-wood); outline-offset: 2px; }
+
+/* カードの拡大（ポップアップ）：画面の真ん中に、画像と「閉じる」を出す。外側を押す・Escでも閉じる */
+.content-card-popover {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  color: var(--color-cream);
+}
+.content-card-popover::backdrop { background: rgba(10, 6, 3, 0.72); }
+.content-card-popover img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(92vw, 420px);
+  max-height: 76vh;
+  border-radius: 8px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6);
+}
+.content-card-popover button {
+  display: block;
+  min-height: 44px;
+  margin: 12px auto 0;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--color-cream);
+  color: var(--color-brown);
+  text-decoration: none;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
 }
 
-.content-glossary dd {
-  margin: 0;
-}
+/* 文字だけのカード（調味料・画像が無い材料）：長い名前は折り返す */
+span.content-card { padding: 0 2px 4px; text-align: center; line-height: 1.2; overflow-wrap: anywhere; }
